@@ -1,24 +1,30 @@
 {
-  "name": "ABES Timetable & Attendance",
-  "short_name": "ABES App",
-  "description": "Fast mobile timetable and attendance viewer for ABES Engineering College students.",
+  "name": "ABES ONE",
+  "short_name": "ABES ONE",
+  "description": "Fast mobile timetable and attendance app for ABES Engineering College students.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f1115",
+  "background_color": "#000000",
   "theme_color": "#0f1115",
   "icons": [
     {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ],

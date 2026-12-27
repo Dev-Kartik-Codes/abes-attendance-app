@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abes-timetable-v4';
+const CACHE_NAME = 'abes-one-v1';
 
 const APP_SHELL = [
     './',
@@ -13,7 +13,8 @@ const APP_SHELL = [
     './lib/attendance-parser.js',
     './lib/attendance-api.js',
     './manifest.webmanifest',
-    './icons/icon.svg'
+    './icons/icon-192.png',
+    './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ABES Timetable</string>
+    <string name="app_name">ABES ONE</string>
     <string name="tab_timetable">Timetable</string>
     <string name="tab_attendance">Attendance</string>
     <string name="tab_erp">ERP Sync</string>

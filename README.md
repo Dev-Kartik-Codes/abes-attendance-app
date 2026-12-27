@@ -1,4 +1,4 @@
-# ABES Attendance & Timetable App
+# ABES ONE
 
 Standalone Android companion app (and bundled mobile-first UI) for ABES Engineering College students—kept completely separate from the [`abes-timetable`](https://github.com/Dev-Kartik-Codes/abes-timetable) website repository.
 
@@ -13,7 +13,7 @@ Standalone Android companion app (and bundled mobile-first UI) for ABES Engineer
 ## Download the APK (No Android Studio Needed)
 1. Open the **Actions** tab in this repository.
 2. Select the latest green **Build Android Companion APK** run.
-3. Scroll to **Artifacts** → download **`abes-timetable-debug-apk`** *(use Chrome on Android → **Desktop site** if the Artifacts section is hidden on mobile)*.
+3. Scroll to **Artifacts** → download **`abes-one-debug-apk`** *(use Chrome on Android → **Desktop site** if the Artifacts section is hidden on mobile)*.
 4. Extract the `.zip` and install **`app-debug.apk`**.
 
 ## Security & Privacy

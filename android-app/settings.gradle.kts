@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AbesAttendanceCompanion"
+rootProject.name = "AbesOne"
 include(":app")
