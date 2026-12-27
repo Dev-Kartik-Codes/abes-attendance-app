@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABES Timetable</string>
+    <string name="tab_timetable">Timetable</string>
+    <string name="tab_attendance">Attendance</string>
+    <string name="tab_erp">ERP Sync</string>
+    <string name="erp_toolbar_title">Official ABES ERP · Log in directly</string>
+    <string name="erp_capture_hint">Sign in once — attendance syncs automatically. Open any [+] log and tap below to import it too.</string>
+    <string name="btn_import_attendance">Import Visible Attendance / [+] Log</string>
+    <string name="auto_sync_opening">Opening View Attendance automatically…</string>
+    <string name="auto_sync_waiting">Waiting for ERP attendance table…</string>
+    <string name="auto_sync_done">Attendance synced from ERP!</string>
+    <string name="auto_sync_timeout">Auto-sync paused. Open My Attendance → View Attendance and tap Import below.</string>
+    <string name="btn_browse_erp">Cancel</string>
+    <string name="cd_erp_back">Go back</string>
+    <string name="cd_erp_reload">Reload ERP page</string>
+    <string name="cd_erp_clear">Clear ERP session</string>
+    <string name="session_cleared">ERP session cookies cleared.</string>
+    <string name="open_erp_first">Open https://erp.abes.ac.in first.</string>
+    <string name="extractor_missing">Attendance extractor asset missing. Run scripts/sync-android-assets.mjs before building.</string>
+    <string name="extract_failed">No attendance table found. Open My Attendance → View Attendance and try again.</string>
+    <string name="extract_too_large">Attendance data is too large to import via URL hash.</string>
+    <string name="ssl_error_message">Connection blocked due to an untrusted SSL certificate.</string>
+    <string name="no_browser_found">No external browser app found.</string>
+</resources>

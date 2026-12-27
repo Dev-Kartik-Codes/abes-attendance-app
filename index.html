@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0f1115">
+    <meta name="description" content="Interactive class timetable for ABES Engineering College sections, auto-updated from college Excel sheets.">
+    <title>ABES Timetable</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to timetable</a>
+
+    <div class="container">
+        <header class="site-header">
+            <div class="header-top">
+                <div class="header-titles">
+                    <h1 id="page-title">ABES Timetable</h1>
+                    <p id="page-subtitle" class="subtitle">Loading schedule…</p>
+                </div>
+                <button type="button" id="open-import-btn" class="ghost-btn">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Import .xlsx</span>
+                </button>
+            </div>
+
+            <nav class="page-nav" aria-label="Primary">
+                <a href="index.html" class="page-nav-link" aria-current="page">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Timetable</span>
+                </a>
+                <a href="attendance.html" class="page-nav-link">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span>Attendance</span>
+                </a>
+            </nav>
+
+            <div id="meta-strip" class="meta-strip" hidden>
+                <span id="meta-room" class="meta-chip" hidden></span>
+                <span id="meta-wef" class="meta-chip" hidden></span>
+                <span id="meta-session" class="meta-chip" hidden></span>
+            </div>
+        </header>
+
+        <div id="override-banner" class="override-banner" hidden>
+            <span id="override-banner-text">Viewing imported Excel file on this device.</span>
+            <button type="button" id="reset-data-btn" class="text-btn">Reset to official</button>
+        </div>
+
+        <main id="main-content" tabindex="-1">
+            <section class="controls" aria-label="Schedule filters">
+                <div class="control-row">
+                    <div class="field-group section-field">
+                        <label for="section-select">Section</label>
+                        <select id="section-select" name="section"></select>
+                    </div>
+
+                    <div id="batch-group-wrapper" class="field-group batch-field" hidden>
+                        <span id="batch-label" class="field-label">Lab Group</span>
+                        <div id="batch-pills" class="segmented-control" role="group" aria-labelledby="batch-label"></div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <span id="day-label" class="field-label">Day</span>
+                    <div id="day-pills" class="day-pills" role="group" aria-labelledby="day-label"></div>
+                </div>
+            </section>
+
+            <div id="live-status" class="visually-hidden" aria-live="polite"></div>
+
+            <section aria-labelledby="schedule-heading">
+                <div class="schedule-heading-row">
+                    <h2 id="schedule-heading">Schedule</h2>
+                    <span id="class-count" class="count-label"></span>
+                </div>
+                <div id="timetable-cards" class="timetable-cards"></div>
+            </section>
+
+            <details id="details-panel" class="details-panel">
+                <summary>Subjects, Faculty &amp; Mentors</summary>
+                <div id="details-content" class="details-content"></div>
+            </details>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; Kartik Rathore</p>
+            <p id="footer-source" class="footer-note"></p>
+        </footer>
+    </div>
+
+    <dialog id="import-dialog" class="modal-dialog" closedby="any" aria-labelledby="import-dialog-title">
+        <div class="modal-header">
+            <h1 id="import-dialog-title" class="modal-title">Import Excel Timetable</h1>
+            <form method="dialog">
+                <button type="submit" value="close" class="icon-close-btn" aria-label="Close dialog">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <p class="modal-description">
+            Select an ABES timetable <code>.xlsx</code> file. Publish it live for everyone (admin passcode required), or preview it only on your device.
+        </p>
+
+        <label for="xlsx-file-input" class="dropzone" id="dropzone">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 18v-6"/>
+                <polyline points="9 15 12 12 15 15"/>
+            </svg>
+            <span class="dropzone-title">Choose or drop an <code>.xlsx</code> file</span>
+            <span class="dropzone-hint">Supports multi-section workbooks (ignores hidden sheets)</span>
+            <input type="file" id="xlsx-file-input" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden">
+        </label>
+
+        <div id="import-feedback" class="import-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div id="import-preview" class="import-preview" hidden>
+            <p id="import-preview-title" class="preview-title"></p>
+            <p id="import-preview-meta" class="preview-meta"></p>
+
+            <form id="publish-form" class="publish-form">
+                <div class="field-group">
+                    <label for="publish-passcode">Admin passcode</label>
+                    <p id="publish-hint" class="field-hint">Required to push this update live for everyone.</p>
+                    <input type="password" id="publish-passcode" name="passcode" class="text-input" autocomplete="current-password" aria-describedby="publish-hint" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" id="publish-live-btn" class="primary-btn">Publish for everyone</button>
+                </div>
+            </form>
+
+            <div class="secondary-actions">
+                <button type="button" id="apply-import-btn" class="secondary-btn">Preview on this device</button>
+                <button type="button" id="download-json-btn" class="secondary-btn">Download JSON</button>
+            </div>
+        </div>
+
+        <p class="modal-footnote">
+            Prefer GitHub? Uploading the <code>.xlsx</code> into <code>incoming/</code> on
+            <a href="https://github.com/Dev-Kartik-Codes/abes-timetable/tree/main/incoming" target="_blank" rel="noopener noreferrer">GitHub</a>
+            also updates the live site automatically.
+        </p>
+    </dialog>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

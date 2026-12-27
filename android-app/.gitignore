@@ -1,0 +1,10 @@
+web/
+app/src/main/assets/web/
+app/src/main/assets/erp-extractor.js
+app/src/main/assets/erp-auto-nav.js
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/

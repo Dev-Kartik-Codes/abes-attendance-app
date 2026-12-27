@@ -1,0 +1,9 @@
+{
+  "name": "abes-attendance-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:android": "node scripts/sync-android-assets.mjs",
+    "test": "node --test tests/attendance-parser.test.mjs tests/attendance-api.test.mjs tests/erp-dom-extractor.test.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+Thumbs.db
+android-app/app/src/main/assets/web/
+android-app/app/src/main/assets/erp-extractor.js
+android-app/app/src/main/assets/erp-auto-nav.js
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/*.iml
+android-app/.idea/

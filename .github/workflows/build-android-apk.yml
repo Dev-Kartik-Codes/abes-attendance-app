@@ -1,0 +1,60 @@
+name: Build Android Companion APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android-app/**"
+      - "index.html"
+      - "attendance.html"
+      - "style.css"
+      - "attendance.css"
+      - "script.js"
+      - "attendance.js"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icons/**"
+      - "data/**"
+      - "lib/**"
+      - "scripts/sync-android-assets.mjs"
+      - ".github/workflows/build-android-apk.yml"
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run attendance & extractor tests
+        run: npm test
+
+      - name: Bundle web assets & read-only ERP scripts into Android project
+        run: npm run sync:android
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build Debug APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: abes-timetable-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
